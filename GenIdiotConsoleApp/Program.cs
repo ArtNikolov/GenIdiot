@@ -4,15 +4,15 @@
     {
         static void Main(string[] args)
         {
-            string[] tasks =
-{
+            List<string> tasks =
+            [
                 "Сколько будет 2 + 2 * 2?",
                 "Сколько распилов нужно сделать, чтобы распилить бревно на 10 частей?",
                 "На 2 руках 10 пальцев, сколько пальцев на 5 руках?",
                 "Укол делается каждые 30 минут, сколько минут нужно на 3 укола?",
                 "Горело 5 свечей, 2 потухли, сколько свечей осталось?"
-            };
-            int[] answers = { 6, 9, 25, 60, 2 };
+            ];
+            List<int> answers = [ 6, 9, 25, 60, 2 ];
             List<string> results = [];
             List<int> indexes = [];
             string diagnoz = "";
@@ -21,9 +21,9 @@
                 Console.Write("Введите имя ");
                 string name = Console.ReadLine();
                 double rightAnswerCount = 0;
-                while (indexes.Count < 5)
+                while (indexes.Count < tasks.Count)
                 {
-                    int index = new Random().Next(tasks.Length);
+                    int index = new Random().Next(tasks.Count);
                     if (indexes.Contains(index) == false)
                     {
                         Console.WriteLine(tasks[index]);
@@ -36,8 +36,7 @@
                     }
                 }
                     
-
-                double rightAnswersPercent = rightAnswerCount / 5 * 100;
+                double rightAnswersPercent = rightAnswerCount / tasks.Count * 100;
                 if (rightAnswersPercent == 0)
                 {
                     diagnoz = "Идиот";
@@ -62,7 +61,7 @@
                 {
                     diagnoz = "Гений";
                 }
-                Console.WriteLine($"{name} ты {diagnoz}");
+                Console.WriteLine($"{name}, ты {diagnoz}");
 
 
                 indexes.Clear();
@@ -77,6 +76,15 @@
                 }
 
 
+                Console.WriteLine("Хотите добавить вопрос? Введите Да или Нет");
+                string add = Console.ReadLine();
+                if (add == "Да")
+                {
+                    AddQuestion(tasks);
+                    AddAnswer(answers);
+                }
+
+
                 Console.WriteLine("Не хотите сыграть еще раз? Введите Да или Нет");
                 string end = Console.ReadLine();
                 if (end == "Нет")
@@ -84,6 +92,8 @@
                     break;
                 }
             }
+
+
             static int GetUserAnswer()
             {
                 while (true)
@@ -103,6 +113,21 @@
                     Console.WriteLine(results[i]);
                 }
             }
+            static List<string> AddQuestion(List<string> questions)
+            {
+                Console.WriteLine("Введите вопрос ");
+                string question = Console.ReadLine();
+                questions.Add(question);
+                return questions;
+            }
+            static List<int> AddAnswer(List<int> answers)
+            {
+                Console.WriteLine("Введите ответ ");
+                int answer = int.Parse(Console.ReadLine());
+                answers.Add(answer);
+                return answers;
+            }
+
         }
     }
 }
