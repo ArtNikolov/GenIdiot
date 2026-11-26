@@ -35,7 +35,7 @@
                         indexes.Add(index);
                     }
                 }
-
+                    
 
                 double rightAnswersPercent = rightAnswerCount / 5 * 100;
                 if (rightAnswersPercent == 0)
