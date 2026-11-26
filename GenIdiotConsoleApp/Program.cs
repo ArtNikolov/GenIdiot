@@ -15,7 +15,6 @@
             List<int> answers = [ 6, 9, 25, 60, 2 ];
             List<string> results = [];
             List<int> indexes = [];
-            string diagnoz = "";
             while (true)
             {
                 Console.Write("Введите имя ");
@@ -37,30 +36,7 @@
                 }
                     
                 double rightAnswersPercent = rightAnswerCount / tasks.Count * 100;
-                if (rightAnswersPercent == 0)
-                {
-                    diagnoz = "Идиот";
-                }
-                else if (rightAnswersPercent <= 20)
-                {
-                    diagnoz = "Кретин";
-                }
-                else if (rightAnswersPercent <= 40)
-                {
-                    diagnoz = "Дурак";
-                }
-                else if (rightAnswersPercent <= 60)
-                {
-                    diagnoz = "Нормальный";
-                }
-                else if (rightAnswersPercent <= 80)
-                {
-                    diagnoz = "Талант";
-                }
-                else
-                {
-                    diagnoz = "Гений";
-                }
+                string diagnoz = GetDiagnoz(rightAnswersPercent);
                 Console.WriteLine($"{name}, ты {diagnoz}");
 
 
@@ -101,6 +77,35 @@
             }
 
 
+            static string GetDiagnoz(double rightAnswersPercent)
+            {
+                string diagnoz;
+                if (rightAnswersPercent == 0)
+                {
+                    diagnoz = "Идиот";
+                }
+                else if (rightAnswersPercent <= 20)
+                {
+                    diagnoz = "Кретин";
+                }
+                else if (rightAnswersPercent <= 40)
+                {
+                    diagnoz = "Дурак";
+                }
+                else if (rightAnswersPercent <= 60)
+                {
+                    diagnoz = "Нормальный";
+                }
+                else if (rightAnswersPercent <= 80)
+                {
+                    diagnoz = "Талант";
+                }
+                else
+                {
+                    diagnoz = "Гений";
+                }
+                return diagnoz;
+            }
             static int GetUserAnswer()
             {
                 while (true)
