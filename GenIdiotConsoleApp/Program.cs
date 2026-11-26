@@ -68,20 +68,27 @@
                 results.Add($"{name}: верных ответов: {rightAnswerCount}. {diagnoz}.");
 
 
+                Console.WriteLine("Хотите добавить вопрос? Введите Да или Нет");
+                string add = Console.ReadLine();
+                if (add == "Да")
+                {
+                    AddQuestion(tasks, answers);
+                }
+
+
+                Console.WriteLine("Хотите удалить вопрос? Введите Да или Нет");
+                string delete = Console.ReadLine();
+                if (delete == "Да")
+                {
+                    RemoveQuestion(tasks, answers);
+                }
+
+
                 Console.WriteLine("Хотите увидеть результаты? Введите Да или Нет");
                 string result = Console.ReadLine();
                 if (result == "Да")
                 {
                     GetResults(results);
-                }
-
-
-                Console.WriteLine("Хотите добавить вопрос? Введите Да или Нет");
-                string add = Console.ReadLine();
-                if (add == "Да")
-                {
-                    AddQuestion(tasks);
-                    AddAnswer(answers);
                 }
 
 
@@ -113,21 +120,28 @@
                     Console.WriteLine(results[i]);
                 }
             }
-            static List<string> AddQuestion(List<string> questions)
+            static (List<string>, List<int>) AddQuestion(List<string> questions, List<int> answers)
             {
                 Console.WriteLine("Введите вопрос ");
                 string question = Console.ReadLine();
-                questions.Add(question);
-                return questions;
-            }
-            static List<int> AddAnswer(List<int> answers)
-            {
                 Console.WriteLine("Введите ответ ");
                 int answer = int.Parse(Console.ReadLine());
+                questions.Add(question);
                 answers.Add(answer);
-                return answers;
+                return (questions, answers);
             }
-
+            static (List<string>, List<int>) RemoveQuestion(List<string> questions, List<int> answers)
+            {
+                for (int i = 0; i < questions.Count; i++)
+                {
+                    Console.WriteLine(i + 1 + " " + questions[i]);
+                }
+                Console.WriteLine("Выберите номер вопроса, который хотите удалить");
+                int index = int.Parse(Console.ReadLine()) - 1;
+                questions.RemoveAt(index);
+                answers.RemoveAt(index);
+                return (questions, answers);
+            }
         }
     }
 }
