@@ -15,7 +15,6 @@ namespace GenIdiotConsoleApp
                 "Горело 5 свечей, 2 потухли, сколько свечей осталось?"
             ];
             List<int> answers = [ 6, 9, 25, 60, 2 ];
-            List<string> results = [string.Format("|{0, -10}|{1, -25}|{2, -10}|", "Имя", "Число верных ответов", "Диагноз"), "-------------------------------------------------"];
             List<int> indexes = [];
             while (true)
             {
@@ -37,14 +36,16 @@ namespace GenIdiotConsoleApp
                     }
                 }
                     
-                double rightAnswersPercent = rightAnswerCount / tasks.Count * 100;
+                double rightAnswersPercent = (double)rightAnswerCount / tasks.Count * 100;
                 string diagnoz = GetDiagnoz(rightAnswersPercent);
                 Console.WriteLine($"{name}, ты {diagnoz}");
 
 
+                File.AppendAllText("results.txt", name + " " + rightAnswerCount + " " + diagnoz + "\n");
+
+
                 indexes.Clear();
-                results.Add(string.Format("|{0, -10}|{1, -25}|{2, -10}|", name, rightAnswerCount, diagnoz));
-                results.Add("-------------------------------------------------");
+
 
                 Console.WriteLine("Хотите добавить вопрос? Введите Да или Нет");
                 string add = Console.ReadLine();
@@ -66,7 +67,7 @@ namespace GenIdiotConsoleApp
                 string result = Console.ReadLine();
                 if (result == "Да")
                 {
-                    GetResults(results);
+                    GetResults();
                 }
 
 
@@ -78,7 +79,19 @@ namespace GenIdiotConsoleApp
                 }
             }
 
-
+            static void GetResults()
+            {
+                Console.WriteLine();
+                Console.WriteLine(string.Format("|{0, -10}|{1, -25}|{2, -10}|", "Имя", "Число верных ответов", "Диагноз"));
+                Console.WriteLine("-------------------------------------------------");
+                string[] result = File.ReadAllLines("results.txt");
+                foreach (string line in result)
+                {
+                    string[] parts = line.Split();
+                    Console.WriteLine(string.Format("|{0, -10}|{1, -25}|{2, -10}|", parts[0], parts[1], parts[2]));
+                    Console.WriteLine("-------------------------------------------------");
+                }
+            }
             static string GetDiagnoz(double rightAnswersPercent)
             {
                 string diagnoz;
@@ -118,13 +131,6 @@ namespace GenIdiotConsoleApp
                         return guess;
                     }
                     Console.WriteLine("Неверный формат входных данных, введите число");
-                }
-            }
-            static void GetResults(List<string> results)
-            {
-                for (int i = 0; i < results.Count; i++)
-                {
-                    Console.WriteLine(results[i]);
                 }
             }
             static (List<string>, List<int>) AddQuestion(List<string> questions, List<int> answers)
