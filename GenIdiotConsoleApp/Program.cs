@@ -1,4 +1,6 @@
-﻿namespace GenIdiotConsoleApp
+﻿using System.Xml.Linq;
+
+namespace GenIdiotConsoleApp
 {
     internal class Program
     {
@@ -13,7 +15,7 @@
                 "Горело 5 свечей, 2 потухли, сколько свечей осталось?"
             ];
             List<int> answers = [ 6, 9, 25, 60, 2 ];
-            List<string> results = [];
+            List<string> results = [string.Format("|{0, -10}|{1, -25}|{2, -10}|", "Имя", "Число верных ответов", "Диагноз"), "-------------------------------------------------"];
             List<int> indexes = [];
             while (true)
             {
@@ -41,8 +43,8 @@
 
 
                 indexes.Clear();
-                results.Add($"{name}: верных ответов: {rightAnswerCount}. {diagnoz}.");
-
+                results.Add(string.Format("|{0, -10}|{1, -25}|{2, -10}|", name, rightAnswerCount, diagnoz));
+                results.Add("-------------------------------------------------");
 
                 Console.WriteLine("Хотите добавить вопрос? Введите Да или Нет");
                 string add = Console.ReadLine();
