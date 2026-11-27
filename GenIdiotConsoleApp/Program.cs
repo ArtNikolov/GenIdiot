@@ -132,7 +132,7 @@ namespace GenIdiotConsoleApp
                 Console.WriteLine("Введите вопрос ");
                 string question = Console.ReadLine();
                 Console.WriteLine("Введите ответ ");
-                int answer = int.Parse(Console.ReadLine());
+                int answer = GetUserAnswer();
                 questions.Add(question);
                 answers.Add(answer);
                 return (questions, answers);
@@ -144,10 +144,17 @@ namespace GenIdiotConsoleApp
                     Console.WriteLine(i + 1 + " " + questions[i]);
                 }
                 Console.WriteLine("Выберите номер вопроса, который хотите удалить");
-                int index = int.Parse(Console.ReadLine()) - 1;
-                questions.RemoveAt(index);
-                answers.RemoveAt(index);
-                return (questions, answers);
+                while (true)
+                {
+                    int index = GetUserAnswer() - 1;
+                    if (index > 0 && index <= questions.Count)
+                    {
+                        questions.RemoveAt(index);
+                        answers.RemoveAt(index);
+                        return (questions, answers);
+                    }
+                    Console.WriteLine($"Введите число из диапазона от 1 до {questions.Count + 1}");
+                }
             }
         }
     }
