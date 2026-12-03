@@ -7,50 +7,39 @@ namespace GenIdiotConsoleApp
         static void Main(string[] args)
         {
             List<string> questions = File.ReadAllLines("questions.txt").ToList();
-            List<string> tasks =
-            [
-                "Сколько будет 2 + 2 * 2?",
-                "Сколько распилов нужно сделать, чтобы распилить бревно на 10 частей?",
-                "На 2 руках 10 пальцев, сколько пальцев на 5 руках?",
-                "Укол делается каждые 30 минут, сколько минут нужно на 3 укола?",
-                "Горело 5 свечей, 2 потухли, сколько свечей осталось?"
-            ];
-            List<int> answers = [ 6, 9, 25, 60, 2 ];
-            List<int> indexes = [];
+            //List<string> tasks =
+            //[
+            //    "Сколько будет 2 + 2 * 2?",
+            //    "Сколько распилов нужно сделать, чтобы распилить бревно на 10 частей?",
+            //    "На 2 руках 10 пальцев, сколько пальцев на 5 руках?",
+            //    "Укол делается каждые 30 минут, сколько минут нужно на 3 укола?",
+            //    "Горело 5 свечей, 2 потухли, сколько свечей осталось?"
+            //];
+            //List<int> answers = [6, 9, 25, 60, 2];
             while (true)
             {
                 Console.Write("Введите имя ");
                 string name = Console.ReadLine();
                 double rightAnswerCount = 0;
+                QuestionReplace(questions);
                 foreach (string line in questions)
                 {
                     string question = line.Split('.')[0];
-                    //int 
-                    while (indexes.Count < tasks.Count)
+                    int answer = Convert.ToInt32(line.Split('.')[1]);
+                    Console.WriteLine(question);
+                    int guess = GetUserAnswer();
+                    if (guess == answer)
                     {
-                        int index = new Random().Next(tasks.Count);
-                        if (indexes.Contains(index) == false)
-                        {
-                            Console.WriteLine(tasks[index]);
-                            int guess = GetUserAnswer();
-                            if (guess == answers[index])
-                            {
-                                rightAnswerCount++;
-                            }
-                            indexes.Add(index);
-                        }
+                        rightAnswerCount++;
                     }
                 }
 
-                double rightAnswersPercent = (double)rightAnswerCount / tasks.Count * 100;
+                double rightAnswersPercent = (double)rightAnswerCount / questions.Count * 100;
                 string diagnoz = GetDiagnoz(rightAnswersPercent);
                 Console.WriteLine($"{name}, ты {diagnoz}");
 
 
                 File.AppendAllText("results.txt", name + " " + rightAnswerCount + " " + diagnoz + "\n");
-
-
-                indexes.Clear();
 
 
                 Console.WriteLine("Хотите добавить вопрос? Введите Да или Нет");
@@ -65,7 +54,7 @@ namespace GenIdiotConsoleApp
                 string delete = Console.ReadLine();
                 if (delete == "Да")
                 {
-                    RemoveQuestion(tasks, answers);
+                    RemoveQuestion(questions);
                 }
 
 
@@ -85,6 +74,18 @@ namespace GenIdiotConsoleApp
                 }
             }
 
+
+            static void QuestionReplace(List<string> questions)
+            {
+                for (int i = 0; i < 100; i++)
+                {
+                    int firstQuestion = new Random().Next(questions.Count);
+                    int secondQuestion = new Random().Next(questions.Count);
+                    string question = questions[firstQuestion];
+                    questions[firstQuestion] = questions[secondQuestion];
+                    questions[secondQuestion] = question;
+                }
+            }
             static void GetResults()
             {
                 Console.WriteLine();
@@ -127,7 +128,6 @@ namespace GenIdiotConsoleApp
                 }
                 return diagnoz;
             }
-
             static int GetUserAnswer()
             {
                 while (true)
@@ -146,13 +146,13 @@ namespace GenIdiotConsoleApp
                 string question = Console.ReadLine();
                 Console.WriteLine("Введите ответ ");
                 int answer = GetUserAnswer();
-                File.AppendAllText("questions.txt", question + ". " + answer + "\n");
+                File.AppendAllText("questions.txt", question + "." + answer + "\n");
             }
-            static void RemoveQuestion(List<string> questions, List<int> answers)
+            static void RemoveQuestion(List<string> questions)
             {
                 for (int i = 0; i < questions.Count; i++)
                 {
-                    Console.WriteLine(i + 1 + " " + questions[i]);
+                    Console.WriteLine(i + 1 + " " + questions[i].Split('.')[0]);
                 }
                 Console.WriteLine("Выберите номер вопроса, который хотите удалить");
                 while (true)
@@ -161,7 +161,12 @@ namespace GenIdiotConsoleApp
                     if (index >= 0 && index < questions.Count)
                     {
                         questions.RemoveAt(index);
-                        answers.RemoveAt(index);
+                        foreach (string line in questions)
+                        {
+                            File.WriteAllText("questions.txt", string.Empty);
+                            File.AppendAllText("questions.txt", line.Split('.')[0] + "." + line.Split('.')[1] + "\n");
+                        }
+                        break;
                     }
                     Console.WriteLine($"Введите число из диапазона от 1 до {questions.Count + 1}");
                 }
