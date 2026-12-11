@@ -28,20 +28,6 @@ namespace GenIdiotConsoleApp
                 string name = GetUserName();
                 double rightAnswerCount = 0;
                 QuestionReplace(questions);
-                if (questions.Count == 0)
-                {
-                    Console.WriteLine("Список вопросов пуст, не хотите ли добавить новый? Введите Да или Нет");
-                    string res = Console.ReadLine();
-                    if (res == "Да")
-                    {
-                        AddQuestion();
-                    }
-                    else
-                    {
-                        Console.WriteLine("Список пуст. Игра окончена.");
-                        break;
-                    }
-                }
                 foreach (string line in questions)
                 {
                     string question = line.Split('?')[0] + "?";
