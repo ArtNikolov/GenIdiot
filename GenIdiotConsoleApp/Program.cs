@@ -24,8 +24,8 @@ namespace GenIdiotConsoleApp
                 QuestionReplace(questions);
                 foreach (string line in questions)
                 {
-                    string question = line.Split('.')[0];
-                    int answer = Convert.ToInt32(line.Split('.')[1]);
+                    string question = line.Split('?')[0];
+                    int answer = Convert.ToInt32(line.Split('?')[1]);
                     Console.WriteLine(question);
                     int guess = GetUserAnswer();
                     if (guess == answer)
