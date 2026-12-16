@@ -52,7 +52,7 @@ namespace GenIdiotConsoleApp
                 string add = GetYesNo();
                 if (add == "Да")
                 {
-                    AddQuestion();
+                    questions = AddQuestion();
                 }
 
 
@@ -175,13 +175,15 @@ namespace GenIdiotConsoleApp
                     Console.Write("Неверный формат входных данных, введите число ");
                 }
             }
-            static void AddQuestion()
+            static List<string> AddQuestion()
             {
                 Console.WriteLine("Введите вопрос ");
                 string question = Console.ReadLine();
                 Console.WriteLine("Введите ответ ");
                 int answer = GetUserAnswer();
-                File.AppendAllText("questions.txt", question + answer + "\n");
+                File.AppendAllText("questions.txt", question + "?" + answer + "\n");
+                List<string> questions = File.ReadAllLines("questions.txt").Where(line => !string.IsNullOrWhiteSpace(line)).ToList();
+                return questions;
             }
             static void RemoveQuestion(List<string> questions)
             {
