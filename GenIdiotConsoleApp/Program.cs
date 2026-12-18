@@ -178,7 +178,7 @@ namespace GenIdiotConsoleApp
             static List<string> AddQuestion()
             {
                 Console.WriteLine("Введите вопрос ");
-                string question = Console.ReadLine();
+                string question = Console.ReadLine().Trim().TrimEnd('?');
                 Console.WriteLine("Введите ответ ");
                 int answer = GetUserAnswer();
                 File.AppendAllText("questions.txt", question + "?" + answer + "\n");
